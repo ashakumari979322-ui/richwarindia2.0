@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>RichwarIndia Typing Animation</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7ff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .welcome {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      background: white;
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 75px);
+      line-height: 1.15;
+      color: #111827;
+    }
+
+    .typing-text {
+      display: inline-block;
+
+      background: linear-gradient(
+        90deg,
+        #1677ff,
+        #7b2cff,
+        #d000ff
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: #7b2cff;
+      font-weight: 400;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% {
+        opacity: 1;
+      }
+
+      51%, 100% {
+        opacity: 0;
+      }
+    }
+
+    .description {
+      margin-top: 25px;
+      font-size: 19px;
+      color: #667085;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 16px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+
+      background: linear-gradient(
+        90deg,
+        #1677ff,
+        #8b2cff,
+        #d000ff
+      );
+
+      box-shadow: 0 10px 30px rgba(100, 50, 255, 0.3);
+
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 600px) {
+
+      .welcome {
+        font-size: 16px;
+        padding: 8px 18px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .description {
+        font-size: 16px;
+      }
+
+      .button {
+        padding: 14px 28px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="welcome">
+        ⚡ Welcome
+      </div>
+
+      <h1>
+        Welcome to<br>
+
+        <span
+          class="typing-text"
+          id="typingText">
+        </span>
+
+        <span class="cursor">|</span>
+      </h1>
+
+      <p class="description">
+        Learn. Build. Grow. 🚀
+      </p>
+
+      <a
+        href="#courses"
+        class="button">
+        Explore Courses
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <script>
+
+    /* =================================
+       YOUR TEXTS
+    ================================= */
+
+    const texts = [
+      "RichwarIndia",
+      "Empowering Your Skills",
+      "Learn AI & Technology",
+      "Build Your Future",
+      "Grow Your Career"
+    ];
+
+
+    const typingText =
+      document.getElementById("typingText");
+
+
+    let textIndex = 0;
+    let characterIndex = 0;
+
+
+    /* =================================
+       ANIMATION SPEED
+    ================================= */
+
+    const typingSpeed = 95;
+    const deletingSpeed = 55;
+
+    const pauseAfterTyping = 1800;
+    const pauseAfterDeleting = 500;
+
+
+    /* =================================
+       KEYBOARD SOUND ENGINE
+    ================================= */
+
+    let audioContext = null;
+
+
+    function createAudio() {
+
+      if (!audioContext) {
+
+        audioContext =
+          new (
+            window.AudioContext ||
+            window.webkitAudioContext
+          )();
+      }
+
+      if (
+        audioContext.state === "suspended"
+      ) {
+
+        audioContext.resume();
+      }
+    }
+
+
+    /*
+      Normal keyboard key sound
+    */
+
+    function keyboardSound() {
+
+      if (!audioContext) return;
+
+
+      const oscillator =
+        audioContext.createOscillator();
+
+      const gain =
+        audioContext.createGain();
+
+
+      /*
+        Different pitch every time
+        ताकि real keyboard जैसा लगे
+      */
+
+      const frequency =
+        650 + Math.random() * 250;
+
+
+      oscillator.type = "square";
+
+      oscillator.frequency.setValueAtTime(
+        frequency,
+        audioContext.currentTime
+      );
+
+
+      gain.gain.setValueAtTime(
+        0.035,
+        audioContext.currentTime
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.045
+      );
+
+
+      oscillator.connect(gain);
+
+      gain.connect(
+        audioContext.destination
+      );
+
+
+      oscillator.start();
+
+      oscillator.stop(
+        audioContext.currentTime + 0.045
+      );
+    }
+
+
+    /*
+      Backspace keyboard sound
+    */
+
+    function backspaceSound() {
+
+      if (!audioContext) return;
+
+
+      const oscillator =
+        audioContext.createOscillator();
+
+      const gain =
+        audioContext.createGain();
+
+
+      oscillator.type = "square";
+
+      oscillator.frequency.setValueAtTime(
+        420,
+        audioContext.currentTime
+      );
+
+
+      gain.gain.setValueAtTime(
+        0.04,
+        audioContext.currentTime
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.055
+      );
+
+
+      oscillator.connect(gain);
+
+      gain.connect(
+        audioContext.destination
+      );
+
+
+      oscillator.start();
+
+      oscillator.stop(
+        audioContext.currentTime + 0.055
+      );
+    }
+
+
+    /* =================================
+       TRY AUTOMATIC AUDIO
+    ================================= */
+
+    function startAudio() {
+
+      createAudio();
+
+      if (audioContext) {
+
+        audioContext.resume().catch(() => {});
+      }
+    }
+
+
+    /*
+      Browser autoplay को अनुमति मिले
+      तो page load पर sound शुरू होगा
+    */
+
+    window.addEventListener(
+      "load",
+      function () {
+
+        startAudio();
+
+      }
+    );
+
+
+    /*
+      अगर browser ने autoplay block कर दिया,
+      तो user के पहले tap/click पर sound
+      अपने-आप शुरू हो जाएगा।
+
+      किसी ON/OFF button की जरूरत नहीं।
+    */
+
+    function unlockAudio() {
+
+      startAudio();
+
+      document.removeEventListener(
+        "click",
+        unlockAudio
+      );
+
+      document.removeEventListener(
+        "touchstart",
+        unlockAudio
+      );
+
+      document.removeEventListener(
+        "keydown",
+        unlockAudio
+      );
+    }
+
+
+    document.addEventListener(
+      "click",
+      unlockAudio,
+      { once: true }
+    );
+
+    document.addEventListener(
+      "touchstart",
+      unlockAudio,
+      { once: true }
+    );
+
+    document.addEventListener(
+      "keydown",
+      unlockAudio,
+      { once: true }
+    );
+
+
+    /* =================================
+       TYPE TEXT
+    ================================= */
+
+    function typeText() {
+
+      const currentText =
+        texts[textIndex];
+
+
+      if (
+        characterIndex <
+        currentText.length
+      ) {
+
+        typingText.textContent =
+          currentText.substring(
+            0,
+            characterIndex + 1
+          );
+
+
+        characterIndex++;
+
+
+        /*
+          हर अक्षर पर keyboard click
+        */
+
+        keyboardSound();
+
+
+        setTimeout(
+          typeText,
+          typingSpeed
+        );
+
+      } else {
+
+        setTimeout(
+          deleteText,
+          pauseAfterTyping
+        );
+      }
+    }
+
+
+    /* =================================
+       DELETE TEXT
+    ================================= */
+
+    function deleteText() {
+
+      const currentText =
+        texts[textIndex];
+
+
+      if (characterIndex > 0) {
+
+        typingText.textContent =
+          currentText.substring(
+            0,
+            characterIndex - 1
+          );
+
+
+        characterIndex--;
+
+
+        /*
+          Backspace sound
+        */
+
+        backspaceSound();
+
+
+        setTimeout(
+          deleteText,
+          deletingSpeed
+        );
+
+      } else {
+
+        textIndex++;
+
+
+        if (
+          textIndex >= texts.length
+        ) {
+
+          textIndex = 0;
+        }
+
+
+        setTimeout(
+          typeText,
+          pauseAfterDeleting
+        );
+      }
+    }
+
+
+    /* =================================
+       START
+    ================================= */
+
+    typeText();
+
+  </script>
+
+</body>
+</html>
