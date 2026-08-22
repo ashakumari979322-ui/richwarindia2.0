@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>JARVIS AI Assistant</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+
+
+/* =========================
+   MAIN JARVIS
+========================= */
+
+.jarvis {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 100, 0, 0.12),
+            transparent 35%
+        ),
+        #000;
+}
+
+
+/* =========================
+   ENERGY CORE AREA
+========================= */
+
+.core-area {
+
+    width: min(90vw, 450px);
+    height: min(90vw, 450px);
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================
+   CENTRAL CORE
+========================= */
+
+.core {
+
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    z-index: 10;
+
+    background:
+
+        radial-gradient(
+            circle,
+            white 0%,
+            #fff7c7 8%,
+            #ffd36a 20%,
+            #ff9d00 38%,
+            #ff5a00 55%,
+            #6b1800 70%,
+            transparent 74%
+        );
+
+    box-shadow:
+
+        0 0 10px white,
+
+        0 0 25px #ffd000,
+
+        0 0 55px #ff9800,
+
+        0 0 100px #ff6500,
+
+        0 0 160px rgba(255, 70, 0, .55);
+
+    animation:
+        corePulse 1.5s infinite ease-in-out;
+}
+
+
+/* CORE CENTER */
+
+.core::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+
+        0 0 15px white,
+        0 0 35px white,
+        0 0 60px #ffb000;
+}
+
+
+/* =========================
+   ENERGY RINGS
+========================= */
+
+.ring {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(255, 130, 0, .7);
+
+    box-shadow:
+
+        0 0 10px rgba(255, 130, 0, .8),
+
+        inset 0 0 10px rgba(255, 130, 0, .3);
+}
+
+
+/* Ring 1 */
+
+.ring1 {
+
+    width: 350px;
+    height: 100px;
+
+    transform: rotate(25deg);
+
+    animation:
+        ring1 4s linear infinite;
+}
+
+
+/* Ring 2 */
+
+.ring2 {
+
+    width: 310px;
+    height: 135px;
+
+    transform: rotate(-40deg);
+
+    border-style: dashed;
+
+    animation:
+        ring2 5s linear infinite;
+}
+
+
+/* Ring 3 */
+
+.ring3 {
+
+    width: 380px;
+    height: 170px;
+
+    transform: rotate(70deg);
+
+    border-color:
+        rgba(255, 180, 50, .45);
+
+    animation:
+        ring3 7s linear infinite;
+}
+
+
+/* Ring 4 */
+
+.ring4 {
+
+    width: 270px;
+    height: 190px;
+
+    transform: rotate(-70deg);
+
+    border-style: dotted;
+
+    animation:
+        ring4 6s linear infinite;
+}
+
+
+/* =========================
+   SMALL ENERGY DOTS
+========================= */
+
+.energy {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 40%,
+            #ff9d00 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 80% 60%,
+            #ff7b00 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 35% 75%,
+            #ffb000 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 70% 25%,
+            #ff6500 0 2px,
+            transparent 3px
+        );
+
+    animation:
+        energyRotate 8s linear infinite;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+#status {
+
+    color: #ffb33b;
+
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 10px #ff8500;
+
+    margin-top: 5px;
+}
+
+
+/* =========================
+   RESPONSE
+========================= */
+
+#response {
+
+    width: 90%;
+
+    max-width: 650px;
+
+    min-height: 25px;
+
+    margin-top: 18px;
+
+    text-align: center;
+
+    color: #ddd;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   MICROPHONE
+========================= */
+
+#micButton {
+
+    width: 65px;
+    height: 65px;
+
+    margin-top: 22px;
+
+    border-radius: 50%;
+
+    border: 1px solid #ff8a00;
+
+    background: #080808;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 25px;
+
+    box-shadow:
+        
