@@ -1,0 +1,592 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: #000;
+
+    color: white;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow: hidden;
+
+}
+
+
+/* MAIN */
+
+.jarvis {
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+}
+
+
+/* CORE AREA */
+
+.core-container {
+
+    width: min(80vw, 430px);
+
+    height: min(80vw, 430px);
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+/* CENTRAL CORE */
+
+.core {
+
+    width: 115px;
+    height: 115px;
+
+    border-radius: 50%;
+
+    position: relative;
+
+    z-index: 10;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #fffbd0 0%,
+            #fff 7%,
+            #ffd36a 20%,
+            #ff9d00 38%,
+            #ff6500 58%,
+            #6b1d00 72%,
+            transparent 75%
+        );
+
+    box-shadow:
+
+        0 0 10px #fff,
+
+        0 0 30px #ffb000,
+
+        0 0 60px #ff8500,
+
+        0 0 100px #ff5000,
+
+        0 0 160px rgba(255, 90, 0, 0.5);
+
+    animation:
+        corePulse 1.5s infinite ease-in-out;
+
+}
+
+
+.core-light {
+
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    left: 45px;
+    top: 45px;
+
+    box-shadow:
+
+        0 0 15px white,
+        0 0 35px #fff,
+        0 0 60px #ffb000;
+
+}
+
+
+/* ENERGY RINGS */
+
+.energy-ring {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(255, 130, 0, 0.7);
+
+    box-shadow:
+
+        0 0 10px rgba(255, 130, 0, 0.8),
+
+        inset 0 0 10px rgba(255, 130, 0, 0.3);
+
+}
+
+
+/* RING 1 */
+
+.ring-one {
+
+    width: 350px;
+    height: 105px;
+
+    transform: rotate(25deg);
+
+    animation:
+        rotateOne 4s linear infinite;
+
+}
+
+
+/* RING 2 */
+
+.ring-two {
+
+    width: 300px;
+    height: 135px;
+
+    transform: rotate(-40deg);
+
+    border-style: dashed;
+
+    animation:
+        rotateTwo 5s linear infinite;
+
+}
+
+
+/* RING 3 */
+
+.ring-three {
+
+    width: 380px;
+    height: 175px;
+
+    transform: rotate(70deg);
+
+    border-color:
+        rgba(255, 170, 40, 0.45);
+
+    animation:
+        rotateThree 7s linear infinite;
+
+}
+
+
+/* RING 4 */
+
+.ring-four {
+
+    width: 260px;
+    height: 190px;
+
+    transform: rotate(-70deg);
+
+    border-style: dotted;
+
+    animation:
+        rotateFour 6s linear infinite;
+
+}
+
+
+/* PARTICLE EFFECT */
+
+.energy-particles {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            transparent 40%,
+            rgba(255, 150, 0, .15) 42%,
+            transparent 44%
+        );
+
+    filter: blur(1px);
+
+    animation:
+        particles 3s linear infinite;
+
+}
+
+
+/* STATUS */
+
+#status {
+
+    margin-top: 10px;
+
+    color: #ffb13b;
+
+    font-size: 13px;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 10px #ff8500;
+
+}
+
+
+/* RESPONSE */
+
+#response {
+
+    margin-top: 18px;
+
+    width: 90%;
+
+    max-width: 600px;
+
+    text-align: center;
+
+    color: #ddd;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    min-height: 25px;
+
+}
+
+
+/* MIC BUTTON */
+
+#micButton {
+
+    margin-top: 25px;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    border: 1px solid #ff8a00;
+
+    background: #080808;
+
+    color: white;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px rgba(255, 130, 0, .5);
+
+    transition: .2s;
+
+}
+
+
+#micButton:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+
+        0 0 20px #ff8a00,
+
+        0 0 40px rgba(255, 100, 0, .5);
+
+}
+
+
+.mic-icon {
+
+    font-size: 25px;
+
+}
+
+
+/* COMMAND BOX */
+
+.command-box {
+
+    width: 90%;
+
+    max-width: 550px;
+
+    margin-top: 20px;
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+
+#commandInput {
+
+    flex: 1;
+
+    padding: 14px 18px;
+
+    border-radius: 30px;
+
+    border: 1px solid #333;
+
+    outline: none;
+
+    background: rgba(15, 15, 15, .9);
+
+    color: white;
+
+    font-size: 15px;
+
+}
+
+
+#commandInput:focus {
+
+    border-color: #ff8a00;
+
+    box-shadow:
+        0 0 15px rgba(255, 130, 0, .3);
+
+}
+
+
+#sendButton {
+
+    width: 52px;
+
+    border-radius: 50%;
+
+    border: 1px solid #ff8a00;
+
+    background: #101010;
+
+    color: #ff9d00;
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+}
+
+
+/* LISTENING */
+
+.listening .core {
+
+    animation:
+        corePulse .45s infinite ease-in-out;
+
+}
+
+
+.listening #micButton {
+
+    background: #ff7a00;
+
+    box-shadow:
+
+        0 0 20px #ff7a00,
+
+        0 0 50px rgba(255, 100, 0, .7);
+
+}
+
+
+/* ANIMATIONS */
+
+@keyframes corePulse {
+
+    0%,
+    100% {
+
+        transform: scale(.92);
+
+    }
+
+    50% {
+
+        transform: scale(1.08);
+
+    }
+
+}
+
+
+@keyframes rotateOne {
+
+    from {
+        transform: rotate(25deg);
+    }
+
+    to {
+        transform: rotate(385deg);
+    }
+
+}
+
+
+@keyframes rotateTwo {
+
+    from {
+        transform: rotate(-40deg);
+    }
+
+    to {
+        transform: rotate(-400deg);
+    }
+
+}
+
+
+@keyframes rotateThree {
+
+    from {
+        transform: rotate(70deg);
+    }
+
+    to {
+        transform: rotate(430deg);
+    }
+
+}
+
+
+@keyframes rotateFour {
+
+    from {
+        transform: rotate(-70deg);
+    }
+
+    to {
+        transform: rotate(-430deg);
+    }
+
+}
+
+
+@keyframes particles {
+
+    from {
+
+        transform: rotate(0deg)
+        scale(1);
+
+    }
+
+    50% {
+
+        transform: rotate(180deg)
+        scale(1.08);
+
+    }
+
+    to {
+
+        transform: rotate(360deg)
+        scale(1);
+
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .core-container {
+
+        width: 90vw;
+        height: 90vw;
+
+    }
+
+    .core {
+
+        width: 85px;
+        height: 85px;
+
+    }
+
+    .core-light {
+
+        width: 18px;
+        height: 18px;
+
+        left: 33px;
+        top: 33px;
+
+    }
+
+    .ring-one {
+
+        width: 260px;
+        height: 80px;
+
+    }
+
+    .ring-two {
+
+        width: 230px;
+        height: 100px;
+
+    }
+
+    .ring-three {
+
+        width: 290px;
+        height: 130px;
+
+    }
+
+    .ring-four {
+
+        width: 200px;
+        height: 145px;
+
+    }
+
+    #status {
+
+        font-size: 10px;
+
+        letter-spacing: 3px;
+
+    }
+
+    #response {
+
+        font-size: 14px;
+
+    }
+
+}
